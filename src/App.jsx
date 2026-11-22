@@ -11,15 +11,23 @@
     import ProjectDetails from "./getprojects enzo/ProjectDetails";
 import { createContext, useContext, useEffect, useState } from "react";
 import { ingelogdAScontext } from "./loginstuff/Gebruikerscontext";
+import Register from "./loginstuff/Register";
+import Loginpagina from "./loginstuff/Loginpagina";
+import { Signout } from "./loginstuff/Signout";
 
     const router = createBrowserRouter(
         createRoutesFromElements(
     <Route path="/" element={<RoutLayout/>}>
 
 
-    <Route index element={ <Home/>} />
+    <Route index element={ <Home/>} /> 
 
- {/* <Route path="loginpagina"  element={<Loginpagina/>}/>  */}
+
+    <Route path="register" element= {<Register/>} />
+
+    <Route path="loginpagina"  element={<Loginpagina/>} />
+
+<Route path = "logout" element={<Signout/>}/>
 
     <Route path="faa" element={<Pagina/>} />
 
@@ -48,7 +56,7 @@ import { ingelogdAScontext } from "./loginstuff/Gebruikerscontext";
     function App() {
 
 
-    const [gebruiker, setgebruiker] = useState();
+    const [gebruiker, setgebruiker] = useState(null);
 
 
 
@@ -61,7 +69,7 @@ if (antwoord.ok){
 const gebruikerEnRols = await antwoord.json();
 
 setgebruiker(gebruikerEnRols);
-} else {console.log("geen gebruiker gevonden G " + antwoord.status)}
+} else {console.log("geen gebruiker gevonden G, je moet inloggen of een account maken ")}
 
 
         } catch(error) {console.log("kan niet accountcheckefetch door "

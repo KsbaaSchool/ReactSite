@@ -84,7 +84,7 @@ navigate("/");
 <label htmlFor= 'wachtwoord'>Vul hier je wachtwoord in</label>
 <br></br>
 
-    <input id= 'wachtwoord' onChange={(e) => {setWachtwoord(e.target.value)}
+    <input type="password" id= 'wachtwoord' onChange={(e) => {setWachtwoord(e.target.value)}
     
 }/>
 
