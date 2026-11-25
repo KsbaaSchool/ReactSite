@@ -1,56 +1,48 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Link } from "react-router";
-import projectsnep from "./NepProjects"
 import { projectenlijstcontext } from "../Home";
 import { ingelogdAScontext } from "../loginstuff/Gebruikerscontext";
 
 function Getprojects() {
   const [projects, setprojects] = useState([]);
+  const [errormessage, setErrormessage] = useState("");
+  const [loading, setloading] = useState(true);
 
-const opgezocht = useContext(projectenlijstcontext);
-const { gebruiker }  = useContext(ingelogdAScontext)
+  const opgezocht = useContext(projectenlijstcontext);
+  const { gebruiker } = useContext(ingelogdAScontext);
 
-function bestaatgebruiker(){
+  function bestaatgebruiker() {
+    if (gebruiker) return true;
+    else false;
+  }
 
-if(gebruiker) return true
-else false
-
-}
-
-function magVerwijderen(){
-
-if (gebruiker.usersrol.includes("Editor")) return true
-else return false
-
-
-  
-}
+  function magVerwijderen() {
+    if (gebruiker.usersrol.includes("Editor")) return true;
+    else if (gebruiker.usersrol.includes("Admin")) return true;
+    else return false;
+  }
 
   async function haalreposop() {
-  
-  try {
-    const antwoord = await fetch(
-      "/Projects",
-    );
-    const jsonlijstje = await antwoord.json();
+    try {
+      const antwoord = await fetch("/Projects");
+      const jsonlijstje = await antwoord.json();
 
-    if (jsonlijstje && jsonlijstje.length > 0)
-    { setprojects(jsonlijstje); }
-else { setprojects(projectsnep); }
-  } catch (fout)
-{console.log("WERKT NIET MAN BRO"); setprojects(projectsnep); }
-
-
-  } 
+      if (jsonlijstje && jsonlijstje.length > 0) {
+        setprojects(jsonlijstje);
+      } else {
+        setErrormessage("Geen Project gevonden!");
+      }
+    } catch (fout) {
+      console.log("WERKT NIET MAN BRO");
+      setErrormessage("Geen Project gevonden!");
+    } finally {
+      setloading(false);
+    }
+  }
 
   useEffect(() => {
-   haalreposop();
+    haalreposop();
   }, []);
-
-  
-
-
-
 
   const toonDezeProjects = projects.filter((project) =>
     project.titel.toLowerCase().includes(opgezocht.toLowerCase()),
@@ -58,21 +50,20 @@ else { setprojects(projectsnep); }
 
   const projectsasList = toonDezeProjects.map((project) => (
     <li key={project.id}>
-          <Link to={`projectdetails/${project.id}`}> 
-          
-                <b>{project.titel}</b>: &nbsp; {project.id}
-
-          </Link>
-
+      <Link to={`projectdetails/${project.id}`}>
+        <b>{project.titel}</b>: &nbsp; {project.id}
+      </Link>
     </li>
   ));
 
   return (
     <>
+      {loading && <h1 style={{ fontSize: 50 }}>AAN HET LADEN......</h1>}
 
-    
       <ul>{projectsasList}</ul>
-{bestaatgebruiker() && magVerwijderen() && <button>VerwijderALLES</button>  }
+      {bestaatgebruiker() && magVerwijderen() && (
+        <button>VerwijderALLES</button>
+      )}
     </>
   );
 }

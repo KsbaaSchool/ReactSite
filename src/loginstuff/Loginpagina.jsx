@@ -1,102 +1,74 @@
-import React, { useContext, useState } from 'react'
-import { ingelogdAScontext } from './Gebruikerscontext'
-import { useNavigate } from 'react-router';
-
-
-
-async function LoginGebruiker(){
-
-    try{
-    const antwoord = await fetch ("/Account/login");
-
-const data = await antwoord.json();
-if (data.OK){
-    return data;
-} else return data.status
-    }
-
-    catch(error){ console.log("kan niet inlogge " + error)}
-
-
-}
+import React, { useContext, useState } from "react";
+import { ingelogdAScontext } from "./Gebruikerscontext";
+import { useNavigate } from "react-router";
 
 export default function Loginpagina() {
+  const { setgebruiker, checkAccount } = useContext(ingelogdAScontext);
 
-        const {setgebruiker, checkAccount} = useContext(ingelogdAScontext)
+  const navigate = useNavigate();
+  const [loading, setloading] = useState(false);
+  const [foutmelding, setfoutmelding] = useState(false);
+  const [email, setEmail] = useState("");
+  const [wachtwoord, setWachtwoord] = useState("");
 
-        const navigate = useNavigate();
+  async function inloggen(e) {
+    e.preventDefault();
+    setloading(true);
+    try {
+      const antwoord = await fetch("/Account/login", {
+        method: "Post",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email,
+          wachtwoord: wachtwoord,
+        }),
+      });
 
-    const [foutmelding, setfoutmelding] = useState(false);
-const [email, setEmail] = useState("");
-const [wachtwoord, setWachtwoord] = useState("");
+      if (!antwoord.ok) {
+      } else {
+        await checkAccount();
 
-
-
-async function inloggen(e){
-e.preventDefault();
-    try{
-const antwoord = await fetch("/Account/login", {
-    method: "Post",
-    headers:{
-"Content-Type": "application/json"
-
-    },
-body: JSON.stringify({
-
-email: email,
-wachtwoord: wachtwoord
-
-})    }); 
-
-if (!antwoord.ok){
-
-    setfoutmelding(true);
-} else {
-    await checkAccount()
-
-navigate("/");
-}
-
-} catch (error){
-
-    console.log("kan niet fetche "+ error )
-}
-
-  
-
-
-}
-
+        navigate("/");
+      }
+    } catch (error) {
+      console.log("kan niet fetche " + error);
+    }
+  }
 
   return (
     <div>
+      {loading && <h1 style={{ fontSize: 50 }}>AAN HET LADEN......</h1>}
 
-<form onSubmit={inloggen}>
+      <form onSubmit={inloggen}>
+        <label htmlFor="email">Vul hier je email in</label>
+        <br></br>
+        <input
+          id="email"
+          onChange={(e) => {
+            setEmail(e.target.value);
+          }}
+        />
+        <br></br>
 
-<label htmlFor='email'>Vul hier je email in</label>
-<br></br>
-    <input id = 'email' onChange={(e) =>
-{setEmail(e.target.value) }
+        <label htmlFor="wachtwoord">Vul hier je wachtwoord in</label>
+        <br></br>
 
-    }/>
-<br></br>
+        <input
+          type="password"
+          id="wachtwoord"
+          onChange={(e) => {
+            setWachtwoord(e.target.value);
+          }}
+        />
 
-<label htmlFor= 'wachtwoord'>Vul hier je wachtwoord in</label>
-<br></br>
+        <br></br>
 
-    <input type="password" id= 'wachtwoord' onChange={(e) => {setWachtwoord(e.target.value)}
-    
-}/>
+        <button> COME LOGIN</button>
+      </form>
 
-<br></br>
-
-<button> COME LOGIN</button>
-
-</form>
-
-
-
-{foutmelding && <p>VERKEERDE EMAIL OF WACHTWOORD</p>}
+      {foutmelding && <p>VERKEERDE EMAIL OF WACHTWOORD</p>}
     </div>
-  )
+  );
 }
