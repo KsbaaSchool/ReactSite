@@ -1,9 +1,9 @@
 import React, { useContext, useState } from "react";
 
-import { projectenlijstcontext } from "./ToonEnZoekProjecten";
+import { blogpostslijstcontext } from "./ToonEnZoekBlogposts";
 
 function Zoek() {
-  const setResultaat = useContext(projectenlijstcontext);
+  const setResultaat = useContext(blogpostslijstcontext);
 
   // const updateResultaat = (e) => {e.preventDefault();
   // setResultaat(e.target.zoekbalk.value )}

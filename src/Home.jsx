@@ -5,6 +5,7 @@ import Loginpagina from "./paginas/account/Loginpagina";
 import { ingelogdAScontext } from "./context/Gebruikerscontext";
 import Zoek from "./componenten/Zoek";
 import ToonEnZoekProjecten from "./componenten/ToonEnZoekProjecten";
+import ToonEnZoekblogposts from "./componenten/ToonEnZoekBlogposts";
 
 function Home() {
   const { gebruiker } = useContext(ingelogdAScontext);
@@ -30,6 +31,7 @@ function Home() {
 
       <ToonEnZoekProjecten />
 
+      <ToonEnZoekblogposts />
     </>
   );
 }
