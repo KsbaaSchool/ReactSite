@@ -10,27 +10,27 @@ export default function BlogpostDetails() {
 
   const [blogpost, setblogpost] = useState({});
 
-  async function haalById(id) {
-    try {
-      const blogpost = await haalblogpostById(id);
-      if (blogpost.ok) {
-        const blogpostje = await blogpost.json();
-
-        setblogpost(blogpostje);
-      } else {
-        setErrormessage("Geen blogpost gevonden!");
-      }
-    } catch (error) {
-      console.log(error + " DAAROM WERKT NIET");
-      setErrormessage("kon geen blogpost ophalen");
-    } finally {
-      setLoading(false);
-    }
-  }
   useEffect(() => {
     let genegeerd = false;
-    if (!genegeerd) haalById(id);
+    async function haalById(id) {
+      try {
+        const blogpost = await haalblogpostById(id);
+        if (blogpost.ok) {
+          const blogpostje = await blogpost.json();
 
+          if (!genegeerd) setblogpost(blogpostje);
+        } else {
+          setErrormessage("Geen blogpost gevonden!");
+        }
+      } catch (error) {
+        console.log(error + " DAAROM WERKT NIET");
+        setErrormessage("kon geen blogpost ophalen");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    haalById(id);
     return () => {
       genegeerd = true;
     };
