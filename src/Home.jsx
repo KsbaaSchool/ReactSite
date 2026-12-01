@@ -1,16 +1,13 @@
-import Getprojects from "./paginas/projectenpagina";
+import Getprojects from "./paginas/projects/projectenpagina";
 import { useContext, useState } from "react";
 import { createContext } from "react";
-import Loginpagina from "./paginas/Loginpagina";
+import Loginpagina from "./paginas/account/Loginpagina";
 import { ingelogdAScontext } from "./context/Gebruikerscontext";
 import Zoek from "./componenten/Zoek";
-
-export const projectenlijstcontext = createContext();
+import ToonEnZoekProjecten from "./componenten/ToonEnZoekProjecten";
 
 function Home() {
   const { gebruiker } = useContext(ingelogdAScontext);
-
-  const [resultaat, setResultaat] = useState("");
 
   function toonRol() {
     if (gebruiker === null) return "LOGIN!!!";
@@ -29,15 +26,10 @@ function Home() {
     <>
       <h1>hallo: {toonRol()}</h1>
 
-      <p>vndg we chille mense</p>
+      <p>Welkom op me react site</p>
 
-      <projectenlijstcontext.Provider value={setResultaat}>
-        <Zoek />
-      </projectenlijstcontext.Provider>
+      <ToonEnZoekProjecten />
 
-      <projectenlijstcontext.Provider value={resultaat}>
-        <Getprojects />
-      </projectenlijstcontext.Provider>
     </>
   );
 }

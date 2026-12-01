@@ -1,8 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Link } from "react-router";
-import { projectenlijstcontext } from "../Home";
-import { ingelogdAScontext } from "../context/Gebruikerscontext";
-import haalreposop from "../api/projects";
+import { projectenlijstcontext } from "../../componenten/ToonEnZoekProjecten";
+import { ingelogdAScontext } from "../../context/Gebruikerscontext";
+import haalProjectenop from "../../api/projects";
 
 function Getprojects() {
   const [projects, setprojects] = useState([]);
@@ -26,7 +26,7 @@ function Getprojects() {
   useEffect(() => {
     async function haaldereposop() {
       try {
-        let jsonlijstje = await haalreposop();
+        let jsonlijstje = await haalProjectenop();
 
         if (jsonlijstje && jsonlijstje.length > 0) {
           setprojects(jsonlijstje);

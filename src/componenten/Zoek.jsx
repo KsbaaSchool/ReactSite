@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 
-import { projectenlijstcontext } from "../Home";
+import { projectenlijstcontext } from "./ToonEnZoekProjecten";
 
 function Zoek() {
   const setResultaat = useContext(projectenlijstcontext);

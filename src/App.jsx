@@ -9,11 +9,11 @@ import {
 } from "react-router";
 import Home from "./Home";
 import RoutLayout from "./Layouts/RoutLayout";
-import ProjectDetails from "./paginas/ProjectDetails";
+import ProjectDetails from "./paginas/projects/ProjectDetails";
 import { createContext, useContext, useEffect, useState } from "react";
 import { ingelogdAScontext } from "./context/Gebruikerscontext";
-import Register from "./paginas/Register";
-import Loginpagina from "./paginas/Loginpagina";
+import Register from "./paginas/account/Register";
+import Loginpagina from "./paginas/account/Loginpagina";
 import Nietgevonden from "./paginas/nietsgevonden";
 import { checkAccount } from "./api/account";
 
@@ -27,6 +27,7 @@ const router = createBrowserRouter(
       <Route path="loginpagina" element={<Loginpagina />} />
 
       <Route path="projectdetails/:id" element={<ProjectDetails />} />
+
 
       <Route path="*" element={<Nietgevonden />} />
     </Route>,
