@@ -1,10 +1,9 @@
-import Prima from "./old trash/Teller";
-import Zoek from "./old trash/Zoek";
-import Getprojects from "./getprojects enzo/getprojects";
+import Getprojects from "./paginas/projectenpagina";
 import { useContext, useState } from "react";
 import { createContext } from "react";
-import Loginpagina from "./loginstuff/Loginpagina";
-import { ingelogdAScontext } from "./loginstuff/Gebruikerscontext";
+import Loginpagina from "./paginas/Loginpagina";
+import { ingelogdAScontext } from "./context/Gebruikerscontext";
+import Zoek from "./componenten/Zoek";
 
 export const projectenlijstcontext = createContext();
 

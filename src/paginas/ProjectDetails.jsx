@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
+import { haalprojectById } from "../api/projects";
 
 export default function ProjectDetails() {
   const [loading, setLoading] = useState(true);
@@ -10,9 +11,8 @@ export default function ProjectDetails() {
   const [project, setproject] = useState({});
 
   async function haalById(id, setproject) {
-    setLoading(true);
     try {
-      const project = await fetch(`/Projects/${id}`);
+      const project = await haalprojectById(id);
       if (project.ok) {
         const projectje = await project.json();
 

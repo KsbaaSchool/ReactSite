@@ -1,7 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { projectenlijstcontext } from "../Home";
-import { ingelogdAScontext } from "../loginstuff/Gebruikerscontext";
+import { ingelogdAScontext } from "../context/Gebruikerscontext";
+import haalreposop from "../api/projects";
 
 function Getprojects() {
   const [projects, setprojects] = useState([]);
@@ -22,26 +23,25 @@ function Getprojects() {
     else return false;
   }
 
-  async function haalreposop() {
-    try {
-      const antwoord = await fetch("/Projects");
-      const jsonlijstje = await antwoord.json();
-
-      if (jsonlijstje && jsonlijstje.length > 0) {
-        setprojects(jsonlijstje);
-      } else {
-        setErrormessage("Geen Project gevonden!");
-      }
-    } catch (fout) {
-      console.log("WERKT NIET MAN BRO");
-      setErrormessage("Geen Project gevonden!");
-    } finally {
-      setloading(false);
-    }
-  }
-
   useEffect(() => {
-    haalreposop();
+    async function haaldereposop() {
+      try {
+        let jsonlijstje = await haalreposop();
+
+        if (jsonlijstje && jsonlijstje.length > 0) {
+          setprojects(jsonlijstje);
+        } else {
+          setErrormessage("Geen Project gevonden!");
+        }
+      } catch (fout) {
+        console.log("WERKT NIET MAN BRO");
+        setErrormessage("Geen Project gevonden!");
+      } finally {
+        setloading(false);
+      }
+    }
+
+    haaldereposop();
   }, []);
 
   const toonDezeProjects = projects.filter((project) =>

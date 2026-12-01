@@ -1,9 +1,10 @@
 import React, { useContext, useState } from "react";
-import { ingelogdAScontext } from "./Gebruikerscontext";
+import { ingelogdAScontext } from "../context/Gebruikerscontext";
 import { useNavigate } from "react-router";
+import { logIN } from "../api/account";
 
 export default function Loginpagina() {
-  const { setgebruiker, checkAccount } = useContext(ingelogdAScontext);
+  const { setgebruiker, checkditAccount } = useContext(ingelogdAScontext);
 
   const navigate = useNavigate();
   const [loading, setloading] = useState(false);
@@ -15,20 +16,14 @@ export default function Loginpagina() {
     e.preventDefault();
     setloading(true);
     try {
-      const antwoord = await fetch("/Account/login", {
-        method: "Post",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email,
-          wachtwoord: wachtwoord,
-        }),
-      });
+      const antwoord = await logIN(email, wachtwoord);
 
       if (!antwoord.ok) {
+        setloading(false);
+
+        setfoutmelding(true);
       } else {
-        await checkAccount();
+        await checkditAccount();
 
         navigate("/");
       }

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ingelogdAScontext } from "./Gebruikerscontext";
+import { ingelogdAScontext } from "../context/Gebruikerscontext";
 import { useNavigate } from "react-router";
 
 export default function Register() {
@@ -23,14 +23,7 @@ export default function Register() {
       setloading(true);
       try {
         console.log("ik ben in de try en gefetchefd");
-        const antwoord = await fetch("/Account/register", {
-          method: "Post",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: formdata.get("email"),
-            wachtwoord: ww1,
-          }),
-        });
+        const antwoord = await regitreer(formdata.get("email"), ww1);
         setloading(false);
 
         if (antwoord.status == 400) {

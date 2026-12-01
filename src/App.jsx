@@ -7,18 +7,15 @@ import {
   createRoutesFromElements,
   RouterProvider,
 } from "react-router";
-import Pagina from "./pagina";
 import Home from "./Home";
 import RoutLayout from "./Layouts/RoutLayout";
-import Docentengek from "./Kinderen/docentengek";
-import TestLayout from "./Layouts/TestLayout";
-import Studenten from "./Kinderen/studenten";
-import Nietgevonden from "./old trash/Nietgevonden";
-import ProjectDetails from "./getprojects enzo/ProjectDetails";
+import ProjectDetails from "./paginas/ProjectDetails";
 import { createContext, useContext, useEffect, useState } from "react";
-import { ingelogdAScontext } from "./loginstuff/Gebruikerscontext";
-import Register from "./loginstuff/Register";
-import Loginpagina from "./loginstuff/Loginpagina";
+import { ingelogdAScontext } from "./context/Gebruikerscontext";
+import Register from "./paginas/Register";
+import Loginpagina from "./paginas/Loginpagina";
+import Nietgevonden from "./paginas/nietsgevonden";
+import { checkAccount } from "./api/account";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -28,14 +25,6 @@ const router = createBrowserRouter(
       <Route path="register" element={<Register />} />
 
       <Route path="loginpagina" element={<Loginpagina />} />
-
-      <Route path="faa" element={<Pagina />} />
-
-      <Route path="fam" element={<TestLayout />}>
-        <Route path="docent" element={<Docentengek />} />
-
-        <Route path="student" element={<Studenten />} />
-      </Route>
 
       <Route path="projectdetails/:id" element={<ProjectDetails />} />
 
@@ -47,9 +36,10 @@ const router = createBrowserRouter(
 function App() {
   const [gebruiker, setgebruiker] = useState(null);
 
-  async function checkAccount() {
+  //
+  async function checkditAccount() {
     try {
-      const antwoord = await fetch("/Account/check_Account");
+      const antwoord = await checkAccount();
 
       if (antwoord.ok) {
         const gebruikerEnRols = await antwoord.json();
@@ -66,12 +56,12 @@ function App() {
   }
 
   useEffect(() => {
-    checkAccount();
+    checkditAccount();
   }, []);
 
   return (
     <ingelogdAScontext.Provider
-      value={{ gebruiker, setgebruiker, checkAccount }}
+      value={{ gebruiker, setgebruiker, checkditAccount }}
     >
       <RouterProvider router={router} />
     </ingelogdAScontext.Provider>
