@@ -17,6 +17,8 @@ import Loginpagina from "./paginas/account/Loginpagina";
 import Nietgevonden from "./paginas/nietsgevonden";
 import { checkAccount } from "./api/account";
 import BlogpostDetails from "./paginas/blogposts/BlogpostDetails";
+import MaakProject from "./paginas/projects/MaakProject";
+import MaakBlogpost from "./paginas/projects/MaakBlogpost";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -26,6 +28,10 @@ const router = createBrowserRouter(
       <Route path="register" element={<Register />} />
 
       <Route path="loginpagina" element={<Loginpagina />} />
+
+      <Route path="maakProject" element={<MaakProject />} />
+
+      <Route path="maakBlogpost" element={<MaakBlogpost />} />
 
       <Route path="projectdetails/:id" element={<ProjectDetails />} />
 
