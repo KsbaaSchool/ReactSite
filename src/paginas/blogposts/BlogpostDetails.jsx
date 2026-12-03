@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { haalblogpostById } from "../../api/blogpost";
-
+import { useNavigate } from "react-router";
+import { verwijderBlogpost } from "../../api/blogpost";
 export default function BlogpostDetails() {
   const [loading, setLoading] = useState(true);
   const { id } = useParams();
+
+  const navigate = useNavigate();
 
   const [errormessage, setErrormessage] = useState("");
 
@@ -45,6 +48,32 @@ export default function BlogpostDetails() {
       <p>dit zijn Blogpost details:</p>
       {blogpost.inhoud && <p>inhoud: {blogpost.inhoud} </p>}
       <h2>{errormessage}</h2>
+
+      <br></br>
+      <br></br>
+
+      <button
+        onClick={() => {
+          navigate("updateBlogpost");
+        }}
+      >
+        Wijzig Blogpost
+      </button>
+
+      <br></br>
+      <button
+        onClick={() => {
+          if (
+            confirm(
+              "weet je 100% zeker dat je dit Blogpost wilt verwijderen??!",
+            )
+          ) {
+            verwijderBlogpost(id);
+          }
+        }}
+      >
+        Verwijder Blogpost
+      </button>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { maakBlogpost } from "../../api/blogpost";
 
+import BlogpostLabels from "./BlogpostLabels";
+
 export default function MaakBlogpost() {
   const [melding, setmelding] = useState("");
 
@@ -34,27 +36,5 @@ export default function MaakBlogpost() {
     }
   }
 
-  return (
-    <div>
-      <form onSubmit={postBlogpost}>
-        <label htmlFor="titel">tik hier de titel van het blogpost:</label>
-        <input id="titel" name="titel"></input>
-        <br></br>
-        <label htmlFor="inhoud">de inhoud:</label>
-        <input id="inhoud" name="inhoud"></input>
-        <br></br>
-        <label htmlFor="publicatiedatum">publicatiedatum:</label>
-        <input id="publicatiedatum" name="publicatiedatum"></input>
-        <br></br>
-
-        <button> sumbit</button>
-
-        <br></br>
-
-        <b>
-          <p>{melding}</p>
-        </b>
-      </form>
-    </div>
-  );
+  return <BlogpostLabels melding={melding} methodBlogpost={postBlogpost} />;
 }

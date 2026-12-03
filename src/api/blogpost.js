@@ -20,3 +20,21 @@ export async function maakBlogpost(titel, inhoud, publicatiedatum) {
     }),
   });
 }
+
+export async function updateBlogpost(id, titel, inhoud, publicatiedatum) {
+  return await fetch(`/api/BlogPost/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      titel: titel,
+      inhoud: inhoud,
+      publicatieDatum: publicatiedatum,
+    }),
+  });
+}
+
+export async function verwijderBlogpost(id) {
+  return await fetch(`/api/BlogPost/${id}`, {
+    method: "DELETE",
+  });
+}
