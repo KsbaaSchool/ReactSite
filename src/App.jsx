@@ -67,11 +67,11 @@ function App() {
         setgebruiker(gebruikerEnRols);
       } else {
         console.log(
-          "geen gebruiker gevonden G, je moet inloggen of een account maken ",
+          "geen gebruiker gevonden, je moet inloggen of een account maken ",
         );
       }
     } catch (error) {
-      console.log("kan niet accountcheckefetch door " + error);
+      console.log("kan niet account fetchen door " + error);
     }
   }
 
