@@ -20,6 +20,8 @@ import BlogpostDetails from "./paginas/blogposts/BlogpostDetails";
 import MaakProject from "./paginas/projects/MaakProject";
 import MaakBlogpost from "./paginas/blogposts/MaakBlogpost";
 import BlogpostUpdate from "./paginas/blogposts/BlogpostUpdate";
+import ProjectUpdate from "./paginas/projects/ProjectUpdate";
+
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<RoutLayout />}>
@@ -38,6 +40,10 @@ const router = createBrowserRouter(
         element={<BlogpostUpdate />}
       />
 
+      <Route
+        path="projectdetails/:id/updateProject"
+        element={<ProjectUpdate />}
+      />
       <Route path="projectdetails/:id" element={<ProjectDetails />} />
 
       <Route path="blogpostdetails/:id" element={<BlogpostDetails />} />
